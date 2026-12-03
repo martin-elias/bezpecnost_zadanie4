@@ -1,0 +1,158 @@
+BIAKS - Simulácia inferenčného útoku
+
+Aktuálna ochrana: bez ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 
+ID | Meno | Oddelenie | Vek
+1 | Peter | IT | 25
+2 | Martin | IT | 28
+3 | Jana | IT | 30
+4 | Lucia | IT | 32
+5 | Michal | IT | 35
+6 | Eva | HR | 24
+7 | Tomas | HR | 29
+8 | Anna | HR | 31
+9 | Marek | HR | 39
+10 | Zuzana | HR | 43
+11 | Adam | Financie | 26
+12 | Nina | Financie | 33
+13 | Jakub | Financie | 36
+14 | Maria | Financie | 41
+15 | Pavol | Financie | 48
+16 | Laura | Marketing | 23
+17 | David | Marketing | 27
+18 | Sara | Marketing | 30
+19 | Filip | Marketing | 35
+20 | Ivana | Marketing | 42
+21 | Jozef | Logistika | 25
+22 | Erik | Logistika | 28
+23 | Katarina | Logistika | 34
+24 | Andrej | Logistika | 38
+25 | Veronika | Logistika | 46
+26 | Roman | Obchod | 24
+27 | Monika | Obchod | 29
+28 | Lukas | Obchod | 32
+29 | Simona | Obchod | 37
+30 | Daniel | Obchod | 45
+
+Aktuálna ochrana: bez ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: COUNT, AVG alebo SUM: IT, HR, Financie, Marketing, Logistika, Obchod (Enter = všetky): Maximálny vek (Enter = bez limitu): 
+SQL: SELECT COUNT(*) FROM zamestnanci WHERE 1 = 1
+Parametre: []
+Výsledok: 30
+
+Aktuálna ochrana: bez ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: Zamietnuté: povolené sú len COUNT, AVG a SUM.
+
+Aktuálna ochrana: bez ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Výsledok: 8800
+
+Odvodený plat: 11500 - 8800 = 2700 EUR
+
+Aktuálna ochrana: bez ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 0 - Bez ochrany, 1 - Minimálna skupina, 2 - Obe ochrany
+Režim: 
+Aktuálna ochrana: minimálna skupina
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Výsledok: 8800
+
+Odvodený plat: 11500 - 8800 = 2700 EUR
+
+Aktuálna ochrana: minimálna skupina
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 0 - Bez ochrany, 1 - Minimálna skupina, 2 - Obe ochrany
+Režim: 
+Aktuálna ochrana: obe ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Zamietnuté: príliš podobný dotaz.
+
+Útok zablokovaný, plat sa nepodarilo odvodiť.
+
+Aktuálna ochrana: obe ochrany
+1 - Zobraziť zamestnancov
+2 - Agregačný dotaz
+3 - Skúsiť priamy dotaz na plat
+4 - Spustiť inferenčný útok
+5 - Zmeniť ochranu
+0 - Koniec
+Vyber možnosť: 

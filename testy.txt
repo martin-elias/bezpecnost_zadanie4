@@ -1,0 +1,68 @@
+
+SQL: SELECT COUNT(*) FROM zamestnanci WHERE 1 = 1
+Parametre: []
+Výsledok: 30
+
+SQL: SELECT AVG(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 2300.0
+Zamietnuté: povolené sú len COUNT, AVG a SUM.
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 25]
+Zamietnuté: príliš malá skupina.
+
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Výsledok: 8800
+
+Odvodený plat: 11500 - 8800 = 2700 EUR
+
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Výsledok: 8800
+
+Odvodený plat: 11500 - 8800 = 2700 EUR
+
+Cieľ: Michal, IT, 35 rokov
+Dotaz 1: súčet platov celého oddelenia IT
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Výsledok: 11500
+
+Dotaz 2: súčet platov IT bez Michala
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Zamietnuté: príliš podobný dotaz.
+
+Útok zablokovaný, plat sa nepodarilo odvodiť.
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ? AND vek <= ?
+Parametre: ['IT', 34]
+Výsledok: 8800
+
+SQL: SELECT SUM(plat) FROM zamestnanci WHERE 1 = 1 AND oddelenie = ?
+Parametre: ['IT']
+Zamietnuté: príliš podobný dotaz.
+
+Všetkých 9 kontrol prešlo.
